@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    body {
+      height: 100vh;
+      display: flex;
+      margin: 0;
+      padding: 0;
+      justify-content: center;
+      align-items: center;
+      background-color: rgb(236, 207, 209);
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      gap: 10px;
+    }
+    .box {
+      height: 100px;
+      width: 100px;
+      background-color: thistle;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+      border-radius: 12px;
+      border: 1px solid rgb(200, 124, 200);
+      user-select: none;
+      font-size: 40px;
+    }
+    .box:hover {
+      background: rgb(152, 152, 152);
+    }
+  </style>
+  <body>
+    <div class="container">
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+    </div>
+
+    <script>
+      let boxes = document.querySelectorAll(".box");
+      let turnx = true;
+      const winPatterns = [
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7, 8],
+        [0, 3, 6],
+        [1, 4, 7],
+        [2, 5, 8],
+        [0, 4, 8],
+        [2, 4, 6],
+      ];
+      boxes.forEach(function (box) {
+        box.onclick = function () {
+          if (box.innerHTML !== "") {
+            return;
+          }
+          if (turnx) {
+            box.innerHTML = "X";
+            turnx = false;
+          } else {
+            box.innerHTML = "o";
+            turnx = true;
+          }
+          checkWinner();
+        };
+      });
+      function checkWinner() {
+        winPatterns.forEach(function (Pattern) {
+          let value1 = boxes[Pattern[0]].innerHTML;
+          let value2 = boxes[Pattern[1]].innerHTML;
+          let value3 = boxes[Pattern[2]].innerHTML;
+
+          if (value1 !== "" && value1 === value2 && value2 == value3) {
+            alert(value1 +  "is win");
+            turnx = true;
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
